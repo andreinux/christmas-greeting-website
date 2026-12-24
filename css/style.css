@@ -37,3 +37,53 @@ body {
 #app {
     min-height: 100vh;
 }
+
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.eyebrow {
+    color: var(--antique-gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    color: var(--lavender-light);
+    margin-bottom: 20px;
+}
+
+.intro {
+    color: #C8BDCE;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+#open-surprise {
+    background: var(--lavender-dark);
+    color: white;
+    border: 1px solid var(--lavender);
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#open-surprise:hover {
+    background: var(--lavender);
+    transform: translateY(-3px);
+}
