@@ -7,9 +7,9 @@ const reducedMotion = window.matchMedia(
 ).matches;
 
 
-// Reveal the letter button after the bouquet is complete.
+// Reveal the letter button after the full animation.
 
-const revealDelay = reducedMotion ? 100 : 10000;
+const revealDelay = reducedMotion ? 100 : 11500;
 
 window.setTimeout(() => {
     letterButton.hidden = false;

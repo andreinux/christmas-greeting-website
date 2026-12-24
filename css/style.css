@@ -1,6 +1,6 @@
 
 /* =========================================
-   COLOR PALETTE
+   COLORS
 ========================================= */
 
 :root {
@@ -47,7 +47,7 @@ body {
 
 
 /* =========================================
-   BOUQUET SECTION
+   MAIN SECTION
 ========================================= */
 
 .bouquet-section {
@@ -56,7 +56,7 @@ body {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
 
-    padding: 20px 15px 20px;
+    padding: 20px 12px;
 
     position: relative;
     overflow: hidden;
@@ -64,31 +64,27 @@ body {
     background:
         radial-gradient(
             ellipse at 50% 55%,
-            #432A50 0%,
+            #493052 0%,
             #281C33 48%,
             #17121F 100%
         );
 }
 
-
-/* Ambient background glow */
-
 .ambient-glow {
     position: absolute;
 
-    width: 650px;
-    height: 650px;
+    width: 750px;
+    height: 750px;
 
-    top: 35%;
+    top: 48%;
     left: 50%;
 
     transform: translate(-50%, -50%);
 
     border-radius: 50%;
+    background: #9367AD25;
 
-    background: #9367AD18;
-    filter: blur(90px);
-
+    filter: blur(100px);
     pointer-events: none;
 }
 
@@ -99,7 +95,7 @@ body {
 
 .bouquet-heading {
     position: relative;
-    z-index: 2;
+    z-index: 5;
 
     text-align: center;
 }
@@ -121,13 +117,10 @@ body {
 
     font-size: clamp(2.8rem, 6vw, 4.5rem);
     font-weight: 400;
-
-    letter-spacing: 1px;
 }
 
 .subtitle {
     color: #D3C6D8;
-
     font-size: 15px;
     margin-top: 8px;
 }
@@ -151,18 +144,83 @@ body {
 #bouquet-art {
     display: block;
 
-    width: min(100%, 1250px);
+    width: min(100%, 1350px);
     height: 100%;
 
     overflow: visible;
-
-    position: relative;
-    z-index: 1;
 }
 
 
 /* =========================================
-   STEM GROWTH
+   OPENING PETAL BURST
+========================================= */
+
+.petal-burst {
+    pointer-events: none;
+}
+
+.burst-petal {
+    opacity: 0;
+
+    transform-box: view-box;
+    transform-origin: center;
+
+    animation:
+        petal-explosion 2.3s cubic-bezier(.12,.65,.25,1) both;
+
+    animation-delay: var(--delay);
+}
+
+@keyframes petal-explosion {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg) scale(.2);
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--x), var(--y))
+            rotate(var(--r))
+            scale(1.1);
+    }
+
+}
+
+
+/* =========================================
+   BOUQUET REVEAL
+========================================= */
+
+.bouquet-artwork {
+    opacity: 0;
+
+    animation: bouquet-reveal 1.8s ease forwards;
+    animation-delay: 1.3s;
+}
+
+@keyframes bouquet-reveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   STEMS
 ========================================= */
 
 .stem,
@@ -177,6 +235,7 @@ body {
     stroke-dashoffset: 1;
 
     animation: grow-stem 3s ease forwards;
+    animation-delay: 1.5s;
 }
 
 .stem {
@@ -185,9 +244,7 @@ body {
 
 .thin-stem {
     stroke-width: 3.5;
-
-    animation-duration: 2.5s;
-    animation-delay: 1s;
+    animation-delay: 2.1s;
 }
 
 @keyframes grow-stem {
@@ -198,7 +255,7 @@ body {
 
 
 /* =========================================
-   LEAVES UNFOLD
+   LEAVES
 ========================================= */
 
 .leaf {
@@ -212,14 +269,15 @@ body {
     transform-box: fill-box;
     transform-origin: center;
 
-    animation: leaf-unfold 2s cubic-bezier(.2,.8,.2,1) forwards;
-    animation-delay: 1.7s;
+    animation: leaf-unfold 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: 2.5s;
 }
 
 @keyframes leaf-unfold {
+
     from {
         opacity: 0;
-        scale: 0.1;
+        scale: .1;
         rotate: -35deg;
     }
 
@@ -233,6 +291,7 @@ body {
         scale: 1;
         rotate: 0deg;
     }
+
 }
 
 
@@ -246,15 +305,16 @@ body {
     transform-box: fill-box;
     transform-origin: center;
 
-    animation: cluster-grow 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+    animation: cluster-grow 1.7s cubic-bezier(.2,.8,.2,1) forwards;
     animation-delay: var(--delay);
 }
 
 @keyframes cluster-grow {
+
     from {
         opacity: 0;
-        scale: 0.15;
-        rotate: -15deg;
+        scale: .1;
+        rotate: -20deg;
     }
 
     to {
@@ -262,11 +322,12 @@ body {
         scale: 1;
         rotate: 0deg;
     }
+
 }
 
 
 /* =========================================
-   SMALL FLOWERS
+   BABY'S BREATH
 ========================================= */
 
 .filler use {
@@ -275,14 +336,14 @@ body {
     transform-box: fill-box;
     transform-origin: center;
 
-    animation: filler-grow 1.3s ease forwards;
-    animation-delay: 4s;
+    animation: filler-grow 1.4s ease forwards;
+    animation-delay: 4.8s;
 }
 
 @keyframes filler-grow {
     from {
         opacity: 0;
-        scale: 0.1;
+        scale: .1;
     }
 
     to {
@@ -293,7 +354,7 @@ body {
 
 
 /* =========================================
-   LARGE BLOOMS
+   LARGE FLOWERS
 ========================================= */
 
 .bloom {
@@ -307,9 +368,10 @@ body {
 }
 
 @keyframes bloom-open {
+
     0% {
         opacity: 0;
-        scale: 0.05;
+        scale: .05;
         rotate: -40deg;
     }
 
@@ -320,7 +382,7 @@ body {
     }
 
     85% {
-        scale: 0.96;
+        scale: .96;
     }
 
     100% {
@@ -328,6 +390,7 @@ body {
         scale: 1;
         rotate: 0deg;
     }
+
 }
 
 
@@ -342,14 +405,15 @@ body {
     transform-origin: center;
 
     animation: wrapping-form 1.7s ease forwards;
-    animation-delay: 7s;
+    animation-delay: 8.4s;
 }
 
 @keyframes wrapping-form {
+
     from {
         opacity: 0;
         translate: 0 70px;
-        scale: 0.8;
+        scale: .8;
     }
 
     to {
@@ -357,6 +421,7 @@ body {
         translate: 0 0;
         scale: 1;
     }
+
 }
 
 
@@ -371,13 +436,14 @@ body {
     transform-origin: center;
 
     animation: ribbon-form 1.8s cubic-bezier(.2,.8,.2,1) forwards;
-    animation-delay: 7.8s;
+    animation-delay: 9.1s;
 }
 
 @keyframes ribbon-form {
+
     from {
         opacity: 0;
-        scale: 0.2;
+        scale: .2;
         rotate: -15deg;
     }
 
@@ -386,6 +452,7 @@ body {
         scale: 1;
         rotate: 0deg;
     }
+
 }
 
 
@@ -393,17 +460,15 @@ body {
    SPARKLES
 ========================================= */
 
-.stars,
 .final-sparkles {
     fill: var(--antique-gold);
 
     opacity: 0;
 
     animation: sparkle-in 2s ease forwards;
-    animation-delay: 8s;
+    animation-delay: 9.5s;
 }
 
-.stars circle,
 .final-sparkles circle {
     animation: sparkle-twinkle 2.5s ease-in-out infinite alternate;
 }
@@ -416,8 +481,8 @@ body {
 
 @keyframes sparkle-twinkle {
     from {
-        opacity: 0.3;
-        scale: 0.7;
+        opacity: .3;
+        scale: .7;
     }
 
     to {
@@ -428,13 +493,13 @@ body {
 
 
 /* =========================================
-   FOOTER AND BUTTON
+   FOOTER
 ========================================= */
 
 .bouquet-footer {
     text-align: center;
     position: relative;
-    z-index: 2;
+    z-index: 5;
 }
 
 .bouquet-footer p {
@@ -458,16 +523,15 @@ body {
     cursor: pointer;
 
     transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+        background .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
 
     animation: button-appear 1.2s ease both;
 }
 
 #letter-button:hover {
     background: var(--lavender);
-
     transform: translateY(-3px);
 
     box-shadow: 0 8px 30px #9367AD55;
@@ -491,7 +555,7 @@ body {
 
 
 /* =========================================
-   LETTER SECTION
+   LETTER
 ========================================= */
 
 .letter-section {
@@ -549,7 +613,6 @@ body {
 
 .signature {
     color: var(--antique-gold);
-
     font-size: 25px;
     font-style: italic;
 }
@@ -611,7 +674,7 @@ body {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-delay: 0ms !important;
         scroll-behavior: auto !important;
     }
