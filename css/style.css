@@ -1,0 +1,39 @@
+
+:root {
+    /* Backgrounds */
+    --midnight: #17121F;
+    --deep-plum: #291B35;
+
+    /* Lavender */
+    --lavender-dark: #694477;
+    --lavender: #9367AD;
+    --lavender-light: #D5B8E8;
+
+    /* Christmas red */
+    --crimson: #A82D43;
+    --wine-red: #541D30;
+
+    /* Botanical */
+    --evergreen: #405A46;
+    --baby-breath: #F1EAF3;
+
+    /* Highlights */
+    --antique-gold: #D8B978;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--midnight);
+    color: var(--baby-breath);
+    font-family: sans-serif;
+    min-height: 100vh;
+}
+
+#app {
+    min-height: 100vh;
+}
