@@ -145,3 +145,11 @@ h1 {
         transform: translateY(0);
     }
 }
+
+
+
+.bouquet-placeholder img {
+    width: 140px;
+    height: 260px;
+    object-fit: contain;
+}
