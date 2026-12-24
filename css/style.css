@@ -1,6 +1,6 @@
 
 /* =========================================
-   1. COLOR PALETTE
+   COLOR PALETTE
 ========================================= */
 
 :root {
@@ -22,7 +22,7 @@
 
 
 /* =========================================
-   2. RESET AND GLOBAL STYLES
+   RESET
 ========================================= */
 
 * {
@@ -41,17 +41,13 @@ body {
     font-family: Georgia, serif;
 }
 
-button {
-    font: inherit;
-}
-
 [hidden] {
     display: none !important;
 }
 
 
 /* =========================================
-   3. BOUQUET SECTION
+   BOUQUET SECTION
 ========================================= */
 
 .bouquet-section {
@@ -60,26 +56,52 @@ button {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
 
-    padding: 24px 20px 20px;
+    padding: 20px 15px 20px;
 
-    overflow: hidden;
     position: relative;
+    overflow: hidden;
 
     background:
         radial-gradient(
-            ellipse at 50% 60%,
-            #392546 0%,
-            #24192F 45%,
-            var(--midnight) 100%
+            ellipse at 50% 55%,
+            #432A50 0%,
+            #281C33 48%,
+            #17121F 100%
         );
 }
 
 
-/* Heading */
+/* Ambient background glow */
+
+.ambient-glow {
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    top: 35%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #9367AD18;
+    filter: blur(90px);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
 
 .bouquet-heading {
-    text-align: center;
+    position: relative;
     z-index: 2;
+
+    text-align: center;
 }
 
 .eyebrow {
@@ -91,7 +113,7 @@ button {
     letter-spacing: 4px;
     text-transform: uppercase;
 
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .bouquet-heading h1 {
@@ -104,15 +126,15 @@ button {
 }
 
 .subtitle {
-    color: #C8BDCE;
+    color: #D3C6D8;
 
     font-size: 15px;
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 
 /* =========================================
-   4. BOUQUET STAGE
+   BOUQUET STAGE
 ========================================= */
 
 .bouquet-stage {
@@ -122,20 +144,25 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    position: relative;
 }
 
 #bouquet-art {
     display: block;
 
-    width: min(100%, 1050px);
+    width: min(100%, 1250px);
     height: 100%;
 
     overflow: visible;
+
+    position: relative;
+    z-index: 1;
 }
 
 
 /* =========================================
-   5. STEM ANIMATIONS
+   STEM GROWTH
 ========================================= */
 
 .stem,
@@ -149,16 +176,17 @@ button {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
 
-    animation: grow-stem 2.5s ease forwards;
+    animation: grow-stem 3s ease forwards;
 }
 
 .stem {
-    stroke-width: 7;
+    stroke-width: 8;
 }
 
 .thin-stem {
-    stroke-width: 3;
-    animation-duration: 2s;
+    stroke-width: 3.5;
+
+    animation-duration: 2.5s;
     animation-delay: 1s;
 }
 
@@ -170,13 +198,13 @@ button {
 
 
 /* =========================================
-   6. LEAF ANIMATIONS
+   LEAVES UNFOLD
 ========================================= */
 
 .leaf {
     fill: var(--evergreen);
 
-    stroke: #637D60;
+    stroke: #78906C;
     stroke-width: 2;
 
     opacity: 0;
@@ -184,94 +212,115 @@ button {
     transform-box: fill-box;
     transform-origin: center;
 
-    animation: leaf-appear 1.5s ease forwards;
-    animation-delay: 1.8s;
+    animation: leaf-unfold 2s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: 1.7s;
 }
 
-@keyframes leaf-appear {
+@keyframes leaf-unfold {
     from {
         opacity: 0;
-        scale: 0.4;
-    }
-
-    to {
-        opacity: 1;
-        scale: 1;
-    }
-}
-
-
-/* =========================================
-   7. LAVENDER ANIMATIONS
-========================================= */
-
-.lavender-sprig {
-    opacity: 0;
-
-    transform-box: fill-box;
-    transform-origin: bottom center;
-
-    animation: sprig-appear 1.8s ease forwards;
-}
-
-.lavender-sprig:nth-child(1) {
-    animation-delay: 2s;
-}
-
-.lavender-sprig:nth-child(2) {
-    animation-delay: 2.4s;
-}
-
-.lavender-sprig:nth-child(3) {
-    animation-delay: 2.8s;
-}
-
-.lavender-sprig:nth-child(4) {
-    animation-delay: 3.2s;
-}
-
-.lavender-sprig:nth-child(5) {
-    animation-delay: 3.6s;
-}
-
-@keyframes sprig-appear {
-    from {
-        opacity: 0;
-        scale: 0.2;
-    }
-
-    to {
-        opacity: 1;
-        scale: 1;
-    }
-}
-
-
-/* =========================================
-   8. FLOWER BLOOM ANIMATIONS
-========================================= */
-
-.flower-shape {
-    opacity: 0;
-
-    transform-box: fill-box;
-    transform-origin: center;
-
-    animation: flower-bloom 1.5s cubic-bezier(.2, .8, .3, 1) forwards;
-    animation-delay: 3.5s;
-}
-
-@keyframes flower-bloom {
-    0% {
-        opacity: 0;
-        scale: 0.05;
+        scale: 0.1;
         rotate: -35deg;
     }
 
     70% {
         opacity: 1;
-        scale: 1.12;
-        rotate: 8deg;
+        scale: 1.1;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+
+/* =========================================
+   LAVENDER CLUSTERS
+========================================= */
+
+.cluster {
+    opacity: 0;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: cluster-grow 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: var(--delay);
+}
+
+@keyframes cluster-grow {
+    from {
+        opacity: 0;
+        scale: 0.15;
+        rotate: -15deg;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+
+/* =========================================
+   SMALL FLOWERS
+========================================= */
+
+.filler use {
+    opacity: 0;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: filler-grow 1.3s ease forwards;
+    animation-delay: 4s;
+}
+
+@keyframes filler-grow {
+    from {
+        opacity: 0;
+        scale: 0.1;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+
+/* =========================================
+   LARGE BLOOMS
+========================================= */
+
+.bloom {
+    opacity: 0;
+
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: bloom-open 1.9s cubic-bezier(.16,.8,.3,1) forwards;
+    animation-delay: var(--delay);
+}
+
+@keyframes bloom-open {
+    0% {
+        opacity: 0;
+        scale: 0.05;
+        rotate: -40deg;
+    }
+
+    65% {
+        opacity: 1;
+        scale: 1.18;
+        rotate: 10deg;
+    }
+
+    85% {
+        scale: 0.96;
     }
 
     100% {
@@ -282,114 +331,109 @@ button {
 }
 
 
-/* Main rose timing */
-
-.bloom:nth-child(1) .flower-shape {
-    animation-delay: 4s;
-}
-
-.bloom:nth-child(2) .flower-shape {
-    animation-delay: 4.6s;
-}
-
-.bloom:nth-child(3) .flower-shape {
-    animation-delay: 5.2s;
-}
-
-.bloom:nth-child(4) .flower-shape {
-    animation-delay: 5.8s;
-}
-
-.bloom:nth-child(5) .flower-shape {
-    animation-delay: 6.2s;
-}
-
-
 /* =========================================
-   9. FILLER FLOWERS
+   WRAPPING PAPER
 ========================================= */
 
-.filler-layer use {
+.wrapping {
     opacity: 0;
 
-    animation: filler-appear 1.4s ease forwards;
-    animation-delay: 5s;
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: wrapping-form 1.7s ease forwards;
+    animation-delay: 7s;
 }
 
-@keyframes filler-appear {
+@keyframes wrapping-form {
     from {
         opacity: 0;
-        scale: 0.2;
+        translate: 0 70px;
+        scale: 0.8;
     }
 
     to {
         opacity: 1;
+        translate: 0 0;
         scale: 1;
     }
 }
 
 
 /* =========================================
-   10. WRAPPING AND RIBBON
+   RIBBON
 ========================================= */
 
-.wrapping,
 .ribbon {
     opacity: 0;
 
-    animation: finishing-touch 1.5s ease forwards;
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: ribbon-form 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+    animation-delay: 7.8s;
 }
 
-.wrapping {
-    animation-delay: 6.4s;
-}
-
-.ribbon {
-    animation-delay: 7s;
-}
-
-@keyframes finishing-touch {
+@keyframes ribbon-form {
     from {
         opacity: 0;
-        transform: translateY(35px);
+        scale: 0.2;
+        rotate: -15deg;
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        scale: 1;
+        rotate: 0deg;
     }
 }
 
 
 /* =========================================
-   11. DECORATIVE DETAILS
+   SPARKLES
 ========================================= */
 
-.decorative-stars,
+.stars,
 .final-sparkles {
+    fill: var(--antique-gold);
+
     opacity: 0;
 
-    animation: sparkle-appear 2s ease forwards;
-    animation-delay: 7.3s;
+    animation: sparkle-in 2s ease forwards;
+    animation-delay: 8s;
 }
 
-@keyframes sparkle-appear {
-    from {
-        opacity: 0;
-    }
+.stars circle,
+.final-sparkles circle {
+    animation: sparkle-twinkle 2.5s ease-in-out infinite alternate;
+}
 
+@keyframes sparkle-in {
     to {
         opacity: 1;
     }
 }
 
+@keyframes sparkle-twinkle {
+    from {
+        opacity: 0.3;
+        scale: 0.7;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1.35;
+    }
+}
+
 
 /* =========================================
-   12. BOUQUET FOOTER
+   FOOTER AND BUTTON
 ========================================= */
 
 .bouquet-footer {
     text-align: center;
+    position: relative;
     z-index: 2;
 }
 
@@ -401,12 +445,12 @@ button {
 }
 
 #letter-button {
-    margin-top: 18px;
+    margin-top: 17px;
 
-    padding: 14px 30px;
+    padding: 14px 32px;
 
-    color: white;
     background: var(--lavender-dark);
+    color: white;
 
     border: 1px solid var(--lavender);
     border-radius: 40px;
@@ -418,7 +462,7 @@ button {
         transform 0.3s ease,
         box-shadow 0.3s ease;
 
-    animation: button-appear 1s ease both;
+    animation: button-appear 1.2s ease both;
 }
 
 #letter-button:hover {
@@ -426,7 +470,7 @@ button {
 
     transform: translateY(-3px);
 
-    box-shadow: 0 8px 25px #9367AD40;
+    box-shadow: 0 8px 30px #9367AD55;
 }
 
 #letter-button span {
@@ -436,18 +480,18 @@ button {
 @keyframes button-appear {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        translate: 0 15px;
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        translate: 0 0;
     }
 }
 
 
 /* =========================================
-   13. LETTER SECTION
+   LETTER SECTION
 ========================================= */
 
 .letter-section {
@@ -506,8 +550,8 @@ button {
 .signature {
     color: var(--antique-gold);
 
-    font-style: italic;
     font-size: 25px;
+    font-style: italic;
 }
 
 @keyframes letter-appear {
@@ -524,13 +568,13 @@ button {
 
 
 /* =========================================
-   14. RESPONSIVE DESIGN
+   MOBILE
 ========================================= */
 
 @media (max-width: 700px) {
 
     .bouquet-section {
-        padding: 20px 8px 22px;
+        padding: 20px 5px;
     }
 
     .bouquet-heading h1 {
@@ -540,7 +584,7 @@ button {
     #bouquet-art {
         width: 100%;
         height: auto;
-        max-height: 72svh;
+        max-height: 73svh;
     }
 
     .bouquet-footer p {
@@ -559,7 +603,7 @@ button {
 
 
 /* =========================================
-   15. REDUCED MOTION ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
