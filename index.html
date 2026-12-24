@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17121F">
-    <title>A Christmas Bouquet for Abby</title>
+    <title>merry christmas</title>
 
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
@@ -21,9 +21,7 @@
         <div class="ambient-glow"></div>
 
         <header class="bouquet-heading">
-            <p class="eyebrow">A little Christmas magic</p>
-            <h1>For Abby</h1>
-            <p class="subtitle">A bouquet made with care.</p>
+            <h1>merry Christmas, abbyy!</h1>
         </header>
 
 
@@ -31,7 +29,7 @@
 
             <svg
                 id="bouquet-art"
-                viewBox="0 0 1000 1000"
+                viewBox="0 0 1000 1160"
                 xmlns="http://www.w3.org/2000/svg"
                 preserveAspectRatio="xMidYMid meet"
                 role="img"
@@ -67,6 +65,18 @@
                     <linearGradient id="paperColor" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="#795786"/>
                         <stop offset="50%" stop-color="#392644"/>
+                        <stop offset="100%" stop-color="#21172C"/>
+                    </linearGradient>
+
+                    <linearGradient id="paperLight" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#A887B5"/>
+                        <stop offset="48%" stop-color="#654873"/>
+                        <stop offset="100%" stop-color="#35223F"/>
+                    </linearGradient>
+
+                    <linearGradient id="paperShadow" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#21172C"/>
+                        <stop offset="50%" stop-color="#74547F"/>
                         <stop offset="100%" stop-color="#21172C"/>
                     </linearGradient>
 
@@ -612,87 +622,154 @@
                     </g>
 
 
-                    <!-- WRAPPING PAPER -->
+                    <!-- WRAPPING PAPER: WIDE CONE + GATHERED HANDLE -->
 
                     <g class="wrapping">
 
+                        <!-- Rear paper layer: gives the bouquet a full, folded silhouette -->
                         <path
-                            d="M190 710 Q500 850 810 710
-                               L650 950 Q500 1020 350 950Z"
-                            fill="url(#paperColor)"
-                            stroke="#A98A9D"
-                            stroke-width="4"
+                            d="M155 690
+                               Q500 835 845 690
+                               L660 925
+                               Q590 985 500 1000
+                               Q410 985 340 925Z"
+                            fill="#21172C"
+                            stroke="#9B7AA5"
+                            stroke-width="5"
+                            stroke-linejoin="round"
                         />
 
+                        <!-- Main cone: broad beneath the flowers, narrowing toward the grip -->
                         <path
-                            d="M190 710 Q500 850 810 710"
+                            d="M175 690
+                               Q500 825 825 690
+                               L635 915
+                               Q570 970 500 985
+                               Q430 970 365 915Z"
+                            fill="url(#paperColor)"
+                            stroke="#B99BC3"
+                            stroke-width="5"
+                            stroke-linejoin="round"
+                        />
+
+                        <!-- Left folded panel -->
+                        <path
+                            d="M175 690
+                               Q285 760 500 985
+                               Q420 955 365 915Z"
+                            fill="url(#paperLight)"
+                            opacity=".9"
+                        />
+
+                        <!-- Right folded panel -->
+                        <path
+                            d="M825 690
+                               Q715 760 500 985
+                               Q580 955 635 915Z"
+                            fill="#24182E"
+                            opacity=".88"
+                        />
+
+                        <!-- Center crease and paper folds -->
+                        <path d="M500 805 Q470 885 500 985"
+                            fill="none" stroke="#B99BC3" stroke-width="4" opacity=".7"/>
+                        <path d="M270 735 Q350 825 440 945"
+                            fill="none" stroke="#D1B8D8" stroke-width="4" opacity=".42"/>
+                        <path d="M730 735 Q650 825 560 945"
+                            fill="none" stroke="#9C7CA6" stroke-width="4" opacity=".55"/>
+
+                        <!-- Narrow gathered handle/tail below the bow -->
+                        <path
+                            d="M425 945
+                               Q500 990 575 945
+                               L548 1120
+                               Q500 1145 452 1120Z"
+                            fill="url(#paperShadow)"
+                            stroke="#B99BC3"
+                            stroke-width="5"
+                            stroke-linejoin="round"
+                        />
+
+                        <!-- Highlighted center fold on the tail -->
+                        <path
+                            d="M500 985 Q485 1060 500 1130"
+                            fill="none"
+                            stroke="#C7A9D0"
+                            stroke-width="5"
+                            opacity=".7"
+                        />
+
+                        <!-- Side folds that make the tail look gathered -->
+                        <path d="M430 960 Q455 1015 455 1110"
+                            fill="none" stroke="#9C7CA6" stroke-width="4" opacity=".8"/>
+                        <path d="M570 960 Q545 1015 545 1110"
+                            fill="none" stroke="#17121F" stroke-width="5" opacity=".75"/>
+
+                        <!-- Decorative gold rim around the top opening -->
+                        <path
+                            d="M175 690 Q500 825 825 690"
                             fill="none"
                             stroke="#D8B978"
-                            stroke-width="6"
-                        />
-
-                        <path
-                            d="M270 750 Q420 870 350 950"
-                            fill="none"
-                            stroke="#9C7CA6"
-                            stroke-width="4"
-                        />
-
-                        <path
-                            d="M730 750 Q580 870 650 950"
-                            fill="none"
-                            stroke="#9C7CA6"
-                            stroke-width="4"
-                        />
-
-                        <path
-                            d="M500 800 L500 980"
-                            fill="none"
-                            stroke="#9C7CA6"
-                            stroke-width="4"
+                            stroke-width="7"
+                            stroke-linecap="round"
                         />
 
                     </g>
 
 
-                    <!-- GOLDEN RIBBON -->
+                                        <!-- GOLDEN RIBBON: TIED AROUND THE GATHERED BASE -->
 
                     <g class="ribbon">
 
+                        <!-- Left loop -->
                         <path
-                            d="M490 790
-                               C410 730 350 790 410 845
-                               C450 880 480 825 500 805Z"
+                            d="M490 940
+                               C420 875 345 910 385 970
+                               C415 1015 470 980 500 955Z"
                             fill="url(#goldColor)"
                             stroke="#F1DCA7"
-                            stroke-width="4"
+                            stroke-width="5"
+                            stroke-linejoin="round"
                         />
 
+                        <!-- Right loop -->
                         <path
-                            d="M510 790
-                               C590 730 650 790 590 845
-                               C550 880 520 825 500 805Z"
+                            d="M510 940
+                               C580 875 655 910 615 970
+                               C585 1015 530 980 500 955Z"
                             fill="url(#goldColor)"
                             stroke="#F1DCA7"
-                            stroke-width="4"
+                            stroke-width="5"
+                            stroke-linejoin="round"
                         />
 
+                        <!-- Ribbon tails -->
                         <path
-                            d="M480 810 L425 940 L490 900 L510 940 L520 810Z"
+                            d="M475 955
+                               Q430 1010 420 1070
+                               L475 1045
+                               L500 1090
+                               L520 1045
+                               L580 1070
+                               Q565 1005 525 955Z"
                             fill="#B08E50"
                             stroke="#E8CE8B"
-                            stroke-width="4"
+                            stroke-width="5"
+                            stroke-linejoin="round"
                         />
 
-                        <circle cx="500" cy="800" r="24"
+                        <!-- Knot -->
+                        <circle cx="500" cy="947" r="27"
                             fill="url(#goldColor)"
                             stroke="#F1DCA7"
-                            stroke-width="4"/>
+                            stroke-width="5"/>
+
+                        <circle cx="500" cy="947" r="9" fill="#FFF0C7" opacity=".85"/>
 
                     </g>
 
 
-                    <!-- FINAL SPARKLES -->
+                                        <!-- FINAL SPARKLES -->
 
                     <g class="final-sparkles">
 
@@ -720,7 +797,7 @@
             <p>A little bouquet, just for you.</p>
 
             <button id="letter-button" hidden>
-                Read your letter <span>→</span>
+                Read Message
             </button>
         </footer>
 
@@ -733,22 +810,22 @@
 
         <article class="letter-card">
 
-            <p class="eyebrow">December 25, 2026</p>
-            <h2>A Christmas Letter</h2>
+            <h2>Merry Christmas, Abby</h2>
 
             <div class="letter-content">
 
-                <p>Dear Abby,</p>
-
-                <p>[Write your personal Christmas message here.]</p>
+             
 
                 <p>
-                    I hope your Christmas is filled with warmth,
-                    happiness, laughter, and beautiful memories.
-                </p>
+    I made this little something for you. It may not be much, but I hope you like it! Thank you for all the little moments we've shared together. You totally became a special person to me, and I'm grateful that you became a part of my year.
+</p>
+
+<p>
+    I hope your Christmas is filled with warmth, happiness, and may your wishes come true.
+</p>
 
                 <p>With warm wishes,</p>
-                <p class="signature">Benj</p>
+                <p class="signature">your bff</p>
 
             </div>
 
