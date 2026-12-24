@@ -1,0 +1,38 @@
+<svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Stem -->
+    <path
+        d="M80 105 Q75 150 82 190"
+        stroke="#405A46"
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+    />
+
+    <!-- Leaves -->
+    <path d="M78 150 Q35 115 30 150 Q50 170 78 150"
+        fill="#405A46"/>
+
+    <path d="M81 165 Q120 130 130 160 Q110 180 81 165"
+        fill="#405A46"/>
+
+    <!-- Outer petals -->
+    <path d="M80 100 C25 105 25 45 65 35 C95 10 135 45 125 80 C120 110 95 115 80 100"
+        fill="#A82D43"/>
+
+    <!-- Middle petals -->
+    <path d="M80 90 C45 90 45 50 70 42 C100 30 115 60 105 80 C100 95 90 100 80 90"
+        fill="#C34A60"/>
+
+    <!-- Inner petal -->
+    <path d="M80 80 C65 75 70 52 85 50 C105 48 105 72 90 82"
+        fill="#541D30"/>
+
+    <!-- Highlight -->
+    <path d="M55 48 Q65 35 78 38"
+        stroke="#E58A9B"
+        stroke-width="3"
+        fill="none"
+        stroke-linecap="round"/>
+
+</svg>

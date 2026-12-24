@@ -1,0 +1,19 @@
+<svg viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg">
+
+    <path
+        d="M80 210 Q75 120 80 20"
+        stroke="#405A46"
+        stroke-width="4"
+        fill="none"
+        stroke-linecap="round"
+    />
+
+    <g fill="#405A46">
+        <path d="M78 170 Q35 130 25 155 Q45 180 78 170"/>
+        <path d="M78 140 Q115 100 135 125 Q120 150 78 140"/>
+        <path d="M78 105 Q35 65 20 90 Q40 115 78 105"/>
+        <path d="M80 70 Q115 35 135 55 Q120 80 80 70"/>
+        <path d="M80 40 Q55 10 40 25 Q55 50 80 40"/>
+    </g>
+
+</svg>
