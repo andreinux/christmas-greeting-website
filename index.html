@@ -5,64 +5,264 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17121F">
-    <title>A Christmas Surprise for Abby</title>
+
+    <title>A Christmas Bouquet for Abby</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <main id="app">
-                <section class="hero">
-    <div class="hero-content">
-        <p class="eyebrow">A little Christmas surprise</p>
+    <main>
 
-        <h1>Merry Christmas, Abby.</h1>
+        <!-- SECTION 1: THE BOUQUET -->
+        <section class="bouquet-section" id="bouquet">
 
-        <p class="intro">
-            I made something special for you.
-            I hope it brings a little warmth to your Christmas.
-        </p>
+            <div class="bouquet-heading">
+                <p class="eyebrow">A little Christmas magic</p>
+                <h1>For Abby</h1>
+            </div>
 
-        <button id="open-surprise">
-            Open your surprise
-        </button>
-    </div>
-</section>
+            <div class="bouquet-stage">
+
+                <svg
+                    id="bouquet-art"
+                    viewBox="0 0 800 900"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="An animated Christmas bouquet"
+                >
+<!-- FIRST FLOWER -->
+
+<g id="flower-one">
+
+    <!-- STEM -->
+    <path
+        class="stem"
+        d="M400 850 C390 700 410 550 400 390"
+        fill="none"
+        stroke="#405A46"
+        stroke-width="12"
+        stroke-linecap="round"
+        pathLength="1"
+    />
+
+    <!-- LEAVES -->
+    <g class="leaves">
+        <path
+            d="M397 700 Q300 610 270 680 Q320 740 397 700"
+            fill="#405A46"
+        />
+
+        <path
+            d="M400 620 Q490 530 530 600 Q480 665 400 620"
+            fill="#526F52"
+        />
+    </g>
+
+    <!-- PETALS -->
+    <g class="petals">
+
+    <g class="red-petal" transform="rotate(0 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#A82D43"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(45 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#C34A60"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(90 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#A82D43"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(135 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#C34A60"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(180 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#A82D43"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(225 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#C34A60"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(270 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#A82D43"/>
+    </g>
+
+    <g class="red-petal" transform="rotate(315 400 390)">
+        <ellipse cx="400" cy="300" rx="35" ry="90" fill="#C34A60"/>
+    </g>
+
+</g>
+
+    <!-- FLOWER CENTER -->
+    <circle
+        class="flower-center"
+        cx="400"
+        cy="390"
+        r="35"
+        fill="#D8B978"
+    />
+
+</g>
+
+<!-- SECOND FLOWER: PURPLE -->
+
+<g id="flower-two"
+   transform="translate(-68 189) scale(0.72)">
+
+    <path
+        class="stem stem-two"
+        d="M400 850 C360 700 300 600 400 390"
+        fill="none"
+        stroke="#526F52"
+        stroke-width="12"
+        stroke-linecap="round"
+        pathLength="1"
+    />
+
+    <g class="leaves leaves-two">
+        <path d="M350 690 Q260 620 245 680 Q295 730 350 690"
+              fill="#405A46"/>
+
+        <path d="M330 600 Q410 530 450 590 Q400 650 330 600"
+              fill="#526F52"/>
+    </g>
+
+    <g class="petals purple-petals">
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#9367AD"
+                 transform="rotate(0 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#D5B8E8"
+                 transform="rotate(60 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#694477"
+                 transform="rotate(120 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#9367AD"
+                 transform="rotate(180 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#D5B8E8"
+                 transform="rotate(240 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#694477"
+                 transform="rotate(300 400 390)"/>
+    </g>
+
+    <circle class="side-center"
+            cx="400" cy="390" r="25"
+            fill="#D8B978"/>
+
+</g>
+
+<!-- THIRD FLOWER: IVORY -->
+
+<g id="flower-three"
+   transform="translate(340 120) scale(0.72)">
+
+    <path
+        class="stem stem-three"
+        d="M400 850 C440 700 500 600 400 390"
+        fill="none"
+        stroke="#526F52"
+        stroke-width="12"
+        stroke-linecap="round"
+        pathLength="1"
+    />
+
+    <g class="leaves leaves-three">
+        <path d="M440 690 Q530 610 550 680 Q500 735 440 690"
+              fill="#405A46"/>
+
+        <path d="M460 600 Q380 530 350 590 Q400 650 460 600"
+              fill="#526F52"/>
+    </g>
+
+    <g class="petals ivory-petals">
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#F1EAF3"
+                 transform="rotate(0 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#D5B8E8"
+                 transform="rotate(60 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#F1EAF3"
+                 transform="rotate(120 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#E2D3E8"
+                 transform="rotate(180 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#F1EAF3"
+                 transform="rotate(240 400 390)"/>
+
+        <ellipse class="side-petal" cx="400" cy="285"
+                 rx="32" ry="85" fill="#D5B8E8"
+                 transform="rotate(300 400 390)"/>
+    </g>
+
+    <circle class="side-center"
+            cx="400" cy="390" r="25"
+            fill="#D8B978"/>
+
+</g>
+
+                </svg>
+
+            </div>
+
+            <div class="bouquet-footer">
+                <p>A little bouquet, just for you.</p>
+
+                <button id="letter-button" hidden>
+                    Read your letter
+                </button>
+            </div>
+
+        </section>
 
 
+        <!-- SECTION 2: THE LETTER -->
+        <section class="letter-section" id="letter">
 
-<section class="bouquet-section" id="bouquet" hidden>
-    <div class="bouquet-content">
-        <p class="eyebrow">Made with a little Christmas magic</p>
+            <div class="letter-container">
 
-        <h2>Your Christmas Bouquet</h2>
+                <p class="eyebrow">December 25, 2026</p>
 
-        <div class="bouquet-placeholder">
-                    <div class="bouquet">
-    <img class="flower flower-left" src="assets/lavender.svg" alt="">
-    <img class="flower flower-center" src="assets/lavender.svg" alt="">
-    <img class="flower flower-right" src="assets/lavender.svg" alt="">
+                <h2>A Christmas Letter</h2>
 
-    <img class="rose rose-left" src="assets/rose.svg" alt="">
-<img class="rose rose-right" src="assets/rose.svg" alt="">
+                <div class="letter-content">
+                    <p>Dear Abby,</p>
 
-<img class="greenery greenery-left" src="assets/greenery.svg" alt="">
-<img class="greenery greenery-right" src="assets/greenery.svg" alt="">
+                    <p>
+                        Your Christmas message goes here.
+                    </p>
 
-<img class="baby baby-left" src="assets/babys-breath.svg" alt="">
-<img class="baby baby-right" src="assets/babys-breath.svg" alt="">
-</div>
-        </div>
+                    <p>
+                        With warm wishes,
+                    </p>
 
-        <p class="bouquet-caption">
-            A little bouquet, just for you.
-        </p>
-    </div>
-</section>
+                    <p>Benj</p>
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
     <script src="js/main.js"></script>
+
 </body>
 </html>

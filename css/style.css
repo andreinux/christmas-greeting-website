@@ -1,23 +1,18 @@
 
 :root {
-    /* Backgrounds */
     --midnight: #17121F;
     --deep-plum: #291B35;
 
-    /* Lavender */
     --lavender-dark: #694477;
     --lavender: #9367AD;
     --lavender-light: #D5B8E8;
 
-    /* Christmas red */
     --crimson: #A82D43;
     --wine-red: #541D30;
 
-    /* Botanical */
     --evergreen: #405A46;
     --baby-breath: #F1EAF3;
 
-    /* Highlights */
     --antique-gold: #D8B978;
 }
 
@@ -27,268 +22,256 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: var(--midnight);
     color: var(--baby-breath);
-    font-family: sans-serif;
-    min-height: 100vh;
+    font-family: Georgia, serif;
 }
 
-#app {
-    min-height: 100vh;
-}
-
-
-.hero {
-    min-height: 100vh;
+.bouquet-section {
+    min-height: 100svh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    text-align: center;
-    padding: 30px;
+    justify-content: space-between;
+    padding: 35px 15px 25px;
+    overflow: hidden;
+    position: relative;
 }
 
-.hero-content {
-    max-width: 500px;
+.bouquet-heading {
+    text-align: center;
+    z-index: 2;
 }
 
 .eyebrow {
     color: var(--antique-gold);
-    letter-spacing: 3px;
+    font-family: sans-serif;
     text-transform: uppercase;
+    letter-spacing: 4px;
     font-size: 11px;
-    margin-bottom: 24px;
+    margin-bottom: 15px;
 }
 
-h1 {
-    font-size: clamp(2.5rem, 9vw, 4rem);
+.bouquet-heading h1 {
     color: var(--lavender-light);
-    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    font-weight: 400;
 }
 
-.intro {
-    color: #C8BDCE;
-    line-height: 1.8;
-    margin-bottom: 35px;
+.bouquet-stage {
+    width: 100%;
+    height: 75svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-#open-surprise {
+#bouquet-art {
+    height: 100%;
+    width: min(100%, 850px);
+    overflow: visible;
+}
+
+.bouquet-footer {
+    text-align: center;
+    z-index: 2;
+}
+
+.bouquet-footer p {
+    color: var(--antique-gold);
+    font-style: italic;
+    font-size: 17px;
+}
+
+#letter-button {
+    margin-top: 20px;
+    padding: 13px 28px;
+    border: 1px solid var(--lavender);
+    border-radius: 30px;
     background: var(--lavender-dark);
     color: white;
-    border: 1px solid var(--lavender);
-    padding: 14px 28px;
-    border-radius: 30px;
-    font-size: 14px;
     cursor: pointer;
+    font-size: 14px;
     transition: 0.3s ease;
 }
 
-#open-surprise:hover {
+#letter-button:hover {
     background: var(--lavender);
     transform: translateY(-3px);
 }
 
-
-[hidden] {
-    display: none !important;
-}
-
-.bouquet-section {
-    min-height: 100vh;
+.letter-section {
+    min-height: 100svh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 30px;
+    justify-content: center;
+    padding: 50px 25px;
+    background: var(--deep-plum);
 }
 
-.bouquet-content {
+.letter-container {
     width: 100%;
     max-width: 600px;
+    line-height: 2;
 }
 
-.bouquet-section h2 {
+.letter-container h2 {
     color: var(--lavender-light);
-    font-size: clamp(2rem, 7vw, 3rem);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 400;
     margin-bottom: 35px;
 }
 
-.bouquet-placeholder {
-    min-height: 280px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px dashed var(--lavender-dark);
-    border-radius: 20px;
-    background: var(--deep-plum);
-    color: #C8BDCE;
+.letter-content {
+    color: #D8CCDE;
+    font-size: 17px;
 }
 
-.bouquet-caption {
-    color: var(--antique-gold);
-    margin-top: 25px;
-    font-style: italic;
-}
-
-.bouquet-section.is-visible {
-    animation: fade-in 1s ease forwards;
-}
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
+@media (max-width: 600px) {
+    .bouquet-section {
+        padding: 30px 8px 25px;
     }
 
+    .bouquet-stage {
+        height: 72svh;
+    }
+
+    #bouquet-art {
+        width: 100%;
+    }
+}
+
+
+/* STEM GROWTH */
+
+.stem {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    animation: grow-stem 2s ease-out forwards;
+}
+
+@keyframes grow-stem {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* LEAVES */
+
+.leaves {
+    opacity: 0;
+    animation: reveal-leaves 1s ease forwards;
+    animation-delay: 1.2s;
+}
+
+@keyframes reveal-leaves {
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
+/* PETAL BLOOM */
 
-
-.bouquet-placeholder img {
-    width: 140px;
-    height: 260px;
-    object-fit: contain;
+.red-petal {
+    opacity: 0;
+    animation: red-bloom 0.8s ease-out forwards;
 }
 
+.red-petal:nth-child(1) { animation-delay: 2s; }
+.red-petal:nth-child(2) { animation-delay: 2.1s; }
+.red-petal:nth-child(3) { animation-delay: 2.2s; }
+.red-petal:nth-child(4) { animation-delay: 2.3s; }
+.red-petal:nth-child(5) { animation-delay: 2.4s; }
+.red-petal:nth-child(6) { animation-delay: 2.5s; }
+.red-petal:nth-child(7) { animation-delay: 2.6s; }
+.red-petal:nth-child(8) { animation-delay: 2.7s; }
 
-.bouquet-placeholder {
-    min-height: 380px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    border: 1px dashed var(--lavender-dark);
-    border-radius: 20px;
-    background: var(--deep-plum);
+@keyframes red-bloom {
+    to {
+        opacity: 1;
+    }
 }
 
-.bouquet {
-    position: relative;
-    width: 300px;
-    height: 340px;
-}
-
-.flower {
-    position: absolute;
-    bottom: 0;
-    width: 130px;
-    transform-origin: bottom center;
-}
-
-.flower-left {
-    left: 20px;
-    transform: rotate(-25deg) scale(0.85);
-}
+/* FLOWER CENTER */
 
 .flower-center {
-    left: 85px;
-    transform: rotate(0deg) scale(1.1);
-    z-index: 2;
+    opacity: 0;
+    animation: reveal-center 0.6s ease forwards;
+    animation-delay: 2.9s;
 }
 
-.flower-right {
-    right: 20px;
-    transform: rotate(25deg) scale(0.9);
-}
-
-.flower {
-    animation: bloom 1.2s ease-out both;
-}
-
-.flower-left {
-    animation-delay: 0.2s;
-}
-
-.flower-center {
-    animation-delay: 0.5s;
-}
-
-.flower-right {
-    animation-delay: 0.8s;
-}
-
-@keyframes bloom {
-    from {
-        opacity: 0;
-        transform: translateY(40px) scale(0.2) rotate(0deg);
-    }
-
+@keyframes reveal-center {
     to {
         opacity: 1;
     }
 }
 
-.rose {
-    position: absolute;
-    width: 115px;
-    bottom: 35px;
-    z-index: 3;
-    transform-origin: bottom center;
-    animation: rose-bloom 1.2s ease-out both;
+/* SUPPORTING FLOWER STEMS */
+
+.stem-two,
+.stem-three {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
 }
 
-.rose-left {
-    left: 35px;
-    transform: rotate(-15deg);
-    animation-delay: 1s;
+.stem-two {
+    animation: grow-stem 2s ease-out 1.5s forwards;
 }
 
-.rose-right {
-    right: 35px;
-    transform: rotate(15deg);
-    animation-delay: 1.3s;
+.stem-three {
+    animation: grow-stem 2s ease-out 2s forwards;
 }
 
-@keyframes rose-bloom {
-    from {
-        opacity: 0;
-        scale: 0.1;
-    }
+/* SUPPORTING FLOWER PETALS */
 
+
+.side-petal {
+    opacity: 0;
+    animation: petal-bloom 1s ease-out forwards;
+}
+
+.petal {
+    opacity: 0;
+    animation: petal-bloom 1s ease-out forwards;
+    scale: 0.1;
+}
+
+@keyframes petal-bloom {
     to {
         opacity: 1;
-        scale: 1;
     }
 }
 
 
-.greenery,
-.baby {
-    position: absolute;
-    bottom: 0;
-    width: 125px;
-    transform-origin: bottom center;
+.purple-petals .side-petal {
+    animation-delay: 3s;
 }
 
-.greenery {
-    z-index: 1;
+.ivory-petals .side-petal {
+    animation-delay: 3.8s;
 }
 
-.greenery-left {
-    left: -5px;
-    transform: rotate(-35deg);
+/* FLOWER CENTERS */
+
+.side-center {
+    opacity: 0;
+    animation: reveal-center 0.6s ease forwards;
+    animation-delay: 4s;
 }
 
-.greenery-right {
-    right: -5px;
-    transform: rotate(35deg) scaleX(-1);
+#flower-three .side-center {
+    animation-delay: 4.8s;
 }
 
-.baby {
-    z-index: 2;
-    width: 100px;
-}
-
-.baby-left {
-    left: 5px;
-    transform: rotate(-20deg);
-}
-
-.baby-right {
-    right: 5px;
-    transform: rotate(20deg);
+.leaves-two,
+.leaves-three {
+    opacity: 0;
+    animation: reveal-leaves 1s ease forwards;
+    animation-delay: 2.5s;
 }
